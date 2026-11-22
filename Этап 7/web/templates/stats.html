@@ -1,0 +1,46 @@
+{{define "stats_content"}}
+<div class="container">
+    <h1>Статистика расходов</h1>
+    
+    <div style="display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 300px;">
+            <canvas id="categoryChart"></canvas>
+        </div>
+        <div style="flex: 1; min-width: 300px;">
+            <canvas id="monthChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Загрузка данных по категориям
+    fetch('/api/stats/by-category')
+        .then(res => res.json())
+        .then(data => {
+            const labels = data.map(item => item.category);
+            const values = data.map(item => item.total);
+            new Chart(document.getElementById('categoryChart'), {
+                type: 'pie',
+                data: {
+                    labels: labels,
+                    datasets: [{ data: values, backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF'] }]
+                }
+            });
+        });
+
+    // Загрузка данных по месяцам
+    fetch('/api/stats/by-month')
+        .then(res => res.json())
+        .then(data => {
+            const labels = data.map(item => item.month);
+            const values = data.map(item => item.total);
+            new Chart(document.getElementById('monthChart'), {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{ label: 'Расходы', data: values, backgroundColor: '#36A2EB' }]
+                }
+            });
+        });
+</script>
+{{end}}
