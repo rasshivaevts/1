@@ -1,0 +1,11 @@
+{{define "error_content"}}
+<div style="text-align: center; margin-top: 50px; font-family: sans-serif;">
+    <h1 style="font-size: 72px; color: #cc0000; margin-bottom: 10px;">{{.Code}}</h1>
+    <h2 style="margin-top: 0;">Что-то пошло не так</h2>
+    <p style="color: #666; font-size: 18px;">{{.Message}}</p>
+    
+    <div style="margin-top: 30px;">
+        <a href="/expenses" style="padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">На главную</a>
+    </div>
+</div>
+{{end}}
